@@ -4,7 +4,7 @@
  */
 
 const BASE = "http://localhost:3000";
-const MODEL = "gemini-2.5-flash-lite";
+const MODEL = "gemini-3.5-flash-lite";
 const MICRON_URL = "https://investors.micron.com/news-releases/news-release-details/micron-technology-inc-reports-results-second-quarter-fiscal-2025";
 
 let passed = 0;
@@ -29,8 +29,8 @@ async function run() {
   const modelsData = await modelsRes.json();
   const models = modelsData.models;
   assert("Models endpoint returns 200", modelsRes.status === 200);
-  assert("Flash Lite is in model list", models.some(m => m.id === "gemini-2.5-flash-lite"));
-  assert("Flash Lite is available (has API key)", models.find(m => m.id === "gemini-2.5-flash-lite")?.available === true);
+  assert("Flash Lite is in model list", models.some(m => m.id === "gemini-3.5-flash-lite"));
+  assert("Flash Lite is available (has API key)", models.find(m => m.id === "gemini-3.5-flash-lite")?.available === true);
   console.log(`  Total models: ${models.length}\n`);
 
   // 2. Clients
