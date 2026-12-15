@@ -201,6 +201,10 @@ node lib/tests/test-charts.mjs
 
 # JSON repair for truncated AI responses (6 tests)
 node lib/tests/test-json-repair.mjs
+
+# SSRF URL guard: DNS, redirects (8 tests) and IPv6-embedded IPv4 forms (18 tests)
+node --experimental-test-module-mocks --test lib/tests/test-url-guard.mjs
+node --test lib/tests/test-url-guard-embedded.mjs
 ```
 
 ---
