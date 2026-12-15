@@ -17,19 +17,18 @@ This document defines the rules, constraints, and behavioral guardrails for all 
 
 | Task | Model | Provider | Reason |
 |---|---|---|---|
-| Report ingestion (default) | `gemini-2.5-flash` | Google | Fast, cost-efficient, strong extraction |
-| Report ingestion (advanced) | `gemini-2.5-pro` | Google | Deeper reasoning for complex reports |
-| Report ingestion (alt) | `claude-haiku-4-5` | Anthropic | Alternative provider, cost-efficient |
-| Multi-report / forecasting | `claude-sonnet-4-5` | Anthropic | Balanced reasoning + speed |
-| Complex analysis | `claude-sonnet-4-6` | Anthropic | Reserved for deepest reasoning |
+| Report ingestion (default) | `gemini-3.8-flash` | Google | Fast, strong extraction |
+| Report ingestion (budget) | `gemini-3.5-flash-lite` | Google | Cheapest, high-throughput |
+| Report ingestion (alt) | `claude-haiku-5-5` | Anthropic | Alternative provider, cost-efficient |
+| Multi-report / forecasting / complex analysis | `claude-sonnet-5-5` | Anthropic | Deeper reasoning |
 | Natural language query | User-selected model | — | Same model used for ingestion |
 | Revenue forecasting | User-selected model | — | Forecast endpoint uses selected model |
 
-Default model: **Gemini 2.5 Flash** (Google). Users can select any model from the dropdown.
+Default model: **Gemini 3.8 Flash** (Google). Users can select any model from the dropdown.
 
 ### Model Availability
 
-All 5 models are always shown in the dropdown, regardless of API key configuration:
+All 4 models are always shown in the dropdown, regardless of API key configuration:
 
 - **Available models** appear as normal selectable options
 - **Unavailable models** show "(no API key)" suffix and are visually disabled

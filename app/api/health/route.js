@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { callNotionTool } from "@/lib/notion-mcp.js";
+import { notionCall } from "@/lib/notion.js";
 import Anthropic from "@anthropic-ai/sdk";
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
@@ -22,14 +22,14 @@ export async function GET() {
     if (aiProvider === "google") {
       if (!process.env.GOOGLE_API_KEY) throw new Error("GOOGLE_API_KEY is not set");
       const genAI = new GoogleGenerativeAI(process.env.GOOGLE_API_KEY);
-      const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
+      const model = genAI.getGenerativeModel({ model: "gemini-3.8-flash" });
       await model.generateContent("ping");
       results.ai = { ok: true, message: "Google Gemini connected", provider: "google" };
     } else {
       if (!process.env.ANTHROPIC_API_KEY) throw new Error("ANTHROPIC_API_KEY is not set");
       const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
       await anthropic.messages.create({
-        model: "claude-haiku-4-5",
+        model: "claude-haiku-5-5",
         max_tokens: 10,
         messages: [{ role: "user", content: "ping" }],
       });
@@ -42,8 +42,8 @@ export async function GET() {
   // ── Check Notion MCP connection ──────────────────────────────────
   try {
     if (!process.env.NOTION_API_KEY) throw new Error("NOTION_API_KEY is not set");
-    const me = await callNotionTool("API-get-self");
-    results.notion = { ok: true, message: `MCP connected — bot: ${me.bot?.owner?.user?.name ?? me.name ?? "OK"}` };
+    const me = await notionCall("API-get-self", {});
+    results.notion = { ok: true, message: `${process.env.VERCEL || process.env.NOTION_MODE === "sdk" ? "SDK" : "MCP"} connected — bot: ${me.bot?.owner?.user?.name ?? me.name ?? "OK"}` };
 
     // ── Check each database via MCP ────────────────────────────────
     const dbChecks = [
@@ -58,7 +58,7 @@ export async function GET() {
         if (!dbId || dbId.includes("your_")) {
           throw new Error(`${envVar} is not set in .env.local`);
         }
-        const db = await callNotionTool("API-retrieve-a-database", { database_id: dbId });
+        const db = await notionCall("API-retrieve-a-database", { database_id: dbId });
         results.databases[key] = {
           ok: true,
           message: `Connected — "${db.title?.[0]?.plain_text ?? "Untitled"}"`,

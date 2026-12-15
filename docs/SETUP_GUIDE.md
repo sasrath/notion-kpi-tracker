@@ -39,7 +39,7 @@ npm install
 4. Select any existing project (or click "Create project in a new project")
 5. Copy the key — it looks like `AIzaSy...`
 
-> **Dialogue:** "Google AI Studio gives you a free API key to Gemini 2.5 Flash — the default model we use. No billing setup required."
+> **Dialogue:** "Google AI Studio gives you a free API key to Gemini 3.8 Flash — the default model we use. No billing setup required."
 
 ---
 

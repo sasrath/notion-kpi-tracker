@@ -97,8 +97,8 @@ App
 
 ### 2.2 AI Layer — Multi-Model (Gemini + Claude)
 
-**Default Model:** `gemini-2.5-flash` (Google, cost-optimized)  
-**Alternative Models:** `gemini-2.5-pro`, `claude-haiku-4-5`, `claude-sonnet-4-5`, `claude-sonnet-4-6`  
+**Default Model:** `gemini-3.8-flash` (Google)  
+**Alternative Models:** `gemini-3.5-flash-lite`, `claude-haiku-5-5`, `claude-sonnet-5-5`  
 **Tools enabled:** `web_search` (for URL ingestion), `pdf-parse` (for PDF upload)
 
 Four primary AI functions:

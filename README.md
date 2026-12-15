@@ -11,7 +11,7 @@
 - 🤖 **AI Report Ingestion** — paste a URL or drag-and-drop a PDF, AI extracts KPIs automatically
 - 📊 **Interactive Dashboard** — 11+ chart types (Area, Bar, Line, Pie, Heatmap, Treemap, Composed & more)
 - 🔮 **AI Revenue Forecasting** — trend-based next-quarter revenue predictions per client
-- 🧠 **Multi-Model AI** — choose from 5 models: Gemini 2.5 Flash/Pro, Claude Haiku 4.5, Sonnet 4.5/4.6
+- 🧠 **Multi-Model AI** — choose from 4 models: Gemini 3.8 Flash, Gemini 3.5 Flash-Lite, Claude Haiku 5.5, Claude Sonnet 5.5
 - ✋ **Human-in-the-Loop** — review and edit extracted KPIs before anything saves to Notion
 - 🔄 **Drag-and-Drop Charts** — reorder dashboard charts by dragging; order persists across sessions
 - 📌 **Pin KPI Charts** — click any KPI in the table to view its trend, then pin it to the dashboard
@@ -19,7 +19,7 @@
 - 💬 **Ask AI** — query your data in natural language
 - 📈 **All Clients Aggregation** — summary cards intelligently aggregate across all clients
 - 💰 **Smart $B Formatting** — revenue values ≥ $1,000M auto-display as $B (e.g., $12.7B)
-- �️ **Static Demo** — try the app at `/demo` with pre-loaded Intel/Apple/Nvidia data, no API keys needed
+- 🖥️ **Static Demo** — try the app at `/demo` with pre-loaded Intel/Apple/Nvidia data, no API keys needed
 - 🔒 **Secure** — API keys never touch the browser; prompt injection detection built-in
 
 ---
@@ -47,7 +47,7 @@ The dashboard includes 11+ drag-and-drop charts:
 - [Node.js 18+](https://nodejs.org)
 - [Notion account](https://notion.so) (free)
 - At least one AI provider API key:
-  - [Google AI Studio](https://aistudio.google.com/apikey) (recommended — Gemini 2.5 Flash is the default model)
+  - [Google AI Studio](https://aistudio.google.com/apikey) (recommended — Gemini 3.8 Flash is the default model)
   - [Anthropic Console](https://console.anthropic.com) (optional — for Claude models)
 
 ---
@@ -213,8 +213,8 @@ node lib/tests/test-json-repair.mjs
 | Frontend | React 19, Tailwind CSS 3.4 |
 | Charts | Recharts 2.13 (11+ chart types) |
 | Drag-and-Drop | @dnd-kit/core + @dnd-kit/sortable |
-| AI (default) | Google Gemini 2.5 Flash |
-| AI (alternative) | Anthropic Claude Haiku 4.5 / Sonnet 4.5 / Sonnet 4.6 |
+| AI (default) | Google Gemini 3.8 Flash |
+| AI (alternative) | Anthropic Claude Haiku 5.5 / Sonnet 5.5 |
 | Backend/DB | Notion (via MCP + direct SDK, hybrid approach) |
 | MCP | @modelcontextprotocol/sdk 1.27, @notionhq/notion-mcp-server 2.2 |
 | PDF Parsing | pdf-parse |
